@@ -60,17 +60,18 @@ export const CreateOrderSchema = z.object({
 export type CreateOrderSchemaType = z.infer<typeof CreateOrderSchema>
 
 export const UpdateOrderSchema = z.object({
-    customer_id: z.string("Cliente é obrigatório").trim().min(1, "Cliente é obrigatório"),
-    delivery_date: z.string("Data de entrega é obrigatória").trim().min(1, "Data de entrega é obrigatória"),
-    pickup_date: z.string("Data de retirada é obrigatória").trim().min(1, "Data de retirada é obrigatória"),
-    payment_method: z.enum(["CASH", "PIX", "CREDIT_CARD", "DEBIT_CARD", "OTHER"], "Forma de pagamento é obrigatória"),
-    observations: z.string("Observações são obrigatórias").trim(),
-    status: z.enum(["PENDING_DELIVERY", "DELIVERED", "CANCELLED", "PENDING_PICKUP", "COMPLETED"]),
+    id: z.string("ID do pedido é obrigatório").trim().min(1, "ID do pedido é obrigatório"),
+    customer_id: z.string("Cliente é obrigatório").trim().min(1, "Cliente é obrigatório").optional(),
+    delivery_date: z.string("Data de entrega é obrigatória").trim().min(1, "Data de entrega é obrigatória").optional(),
+    pickup_date: z.string("Data de retirada é obrigatória").trim().min(1, "Data de retirada é obrigatória").optional(),
+    payment_method: z.enum(["CASH", "PIX", "CREDIT_CARD", "DEBIT_CARD", "OTHER"], "Forma de pagamento é obrigatória").optional(),
+    observations: z.string("Observações são obrigatórias").trim().optional(),
+    status: z.enum(["PENDING_DELIVERY", "DELIVERED", "CANCELLED", "PENDING_PICKUP", "COMPLETED"]).optional(),
     items: z.array(z.object({
         product_id: z.enum(["TABLE", "CHAIR", "KIT"]),
         qtd: z.number("Quantidade é obrigatória").min(1, "Quantidade deve ser maior que 0"),
-    })).min(1, "Selecione ao menos um item"),
-}).refine((data) => data.pickup_date >= data.delivery_date, {
+    })).min(1, "Selecione ao menos um item").optional(),
+}).refine((data) => !data.delivery_date || !data.pickup_date || data.pickup_date >= data.delivery_date, {
     path: ["pickup_date"],
     message: "Data de recolhimento deve ser igual ou posterior à entrega",
 })

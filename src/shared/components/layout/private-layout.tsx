@@ -8,12 +8,12 @@ export function PrivateLayout() {
   if (!user) return null
 
   return (
-    <div className="min-h-screen flex bg-background-canvas">
+    <div className="flex min-h-screen flex-col bg-background-canvas md:flex-row">
       <AppSidebar />
 
-      <div className="p-6 bg-background-base min-h-screen flex-1">
+      <main className="min-h-screen min-w-0 flex-1 bg-background-base px-4 pb-4 pt-20 sm:px-6 sm:pb-6 sm:pt-20 md:p-6">
         <Outlet />
-      </div>
+      </main>
     </div>
   )
 }

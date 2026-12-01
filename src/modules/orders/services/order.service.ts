@@ -43,4 +43,13 @@ export const orderService = {
         })
         return response
     },
+
+    listPickupsToday: async () => {
+        const response = await api.get<GetOrdersResponse>("/orders/pickup-today")
+        return response
+    },
+    listDeliveryToday: async () => {
+        const response = await api.get<GetOrdersResponse>("/orders/delivery-today")
+        return response
+    },
 }
