@@ -6,7 +6,7 @@ const statusClassNames: Record<OrderStatus, string> = {
     PENDING_PICKUP: "bg-badge-warning-bg text-badge-warning-content",
     DELIVERED: "bg-badge-success-bg text-badge-success-content",
     CANCELLED: "bg-badge-danger-bg text-badge-danger-content",
-    COMPLETED: "bg-badge-muted-bg text-badge-muted-content",
+    COMPLETED: "bg-blue-100 text-blue-500",
 }
 
 export function OrderStatusBadge({ status }: { status: OrderStatus }) {

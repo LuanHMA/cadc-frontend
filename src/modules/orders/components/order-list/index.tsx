@@ -67,7 +67,7 @@ export function OrderList() {
                                 <th scope="col" className="px-4 py-3">Cliente</th>
                                 <th scope="col" className="px-4 py-3">Status</th>
                                 <th scope="col" className="px-4 py-3">Data de entrega</th>
-                                <th scope="col" className="px-4 py-3">Data de retirada</th>
+                                <th scope="col" className="px-4 py-3">Data de recolhimento</th>
                                 <th scope="col" className="px-4 py-3 text-right">Valor total</th>
                             </tr>
                         </thead>

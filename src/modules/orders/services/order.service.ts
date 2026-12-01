@@ -26,9 +26,9 @@ export const orderService = {
         return response.order
     },
 
-    update: (id: string, order: UpdateOrderSchemaType) =>
-        api.put<{ message: string }>(`/orders/${id}`, { body: order }),
-
+    update: (id: string, order: UpdateOrderSchemaType) => {
+        return api.put<{ message: string }>(`/orders/${id}`, { body: order })
+    },
     cancelOrder: (id: string) =>
         api.put<{ message: string }>(`/orders/${id}`, {
             body: {

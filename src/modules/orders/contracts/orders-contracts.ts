@@ -60,7 +60,6 @@ export const CreateOrderSchema = z.object({
 export type CreateOrderSchemaType = z.infer<typeof CreateOrderSchema>
 
 export const UpdateOrderSchema = z.object({
-    id: z.string("ID do pedido é obrigatório").trim().min(1, "ID do pedido é obrigatório"),
     customer_id: z.string("Cliente é obrigatório").trim().min(1, "Cliente é obrigatório").optional(),
     delivery_date: z.string("Data de entrega é obrigatória").trim().min(1, "Data de entrega é obrigatória").optional(),
     pickup_date: z.string("Data de retirada é obrigatória").trim().min(1, "Data de retirada é obrigatória").optional(),

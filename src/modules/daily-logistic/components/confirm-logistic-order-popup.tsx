@@ -18,7 +18,7 @@ export function ConfirmLogisticOrderPopup({
     actionLabel: string
 }) {
     const [isOpen, setIsOpen] = useState(false)
-    const confirmation = useConfirmLogisticOrder(order, activeList)
+    const confirmation = useConfirmLogisticOrder(order.id, activeList)
     const isDelivery = activeList === "delivery"
 
     async function confirmAction() {

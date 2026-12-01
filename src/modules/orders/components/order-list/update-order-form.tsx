@@ -300,7 +300,6 @@ function CustomerPicker({
 
 function orderFormValues(order: Order): UpdateOrderSchemaType {
     return {
-        id: order.id,
         customer_id: order.customer_id,
         delivery_date: order.delivery_date.slice(0, 10),
         pickup_date: order.pickup_date.slice(0, 10),
