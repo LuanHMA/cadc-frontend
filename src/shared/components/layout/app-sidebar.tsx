@@ -7,7 +7,7 @@ import { Button } from "../ui"
 import { cn } from "../ui/cn"
 
 const links: Array<{ to: string; label: string; icon: ReactNode }> = [
-  { to: "/dashboard", label: "Dashboard", icon: <LayoutDashboard className="size-5"/> },
+  { to: "/visao-geral", label: "Visão Geral", icon: <LayoutDashboard className="size-5"/> },
   { to: "/pedidos/novo", label: "Novo pedido", icon: <PlusIcon className="size-5"/> },
   { to: "/pedidos", label: "Pedidos", icon: <ClipboardList className="size-5"/> },
   { to: "/estoque", label: "Estoque", icon: <Package className="size-5"/> },
@@ -142,7 +142,7 @@ export function AppSidebar() {
         </div>
       ) : null}
 
-      <div className="fixed bottom-4 top-4 hidden w-62 flex-col md:left-0 md:flex">
+      <div className="fixed bottom-4 top-4 hidden w-64 flex-col pl-3 md:left-0 md:flex">
         <NavLink to="/" className="flex items-center gap-2.5 rounded-xl px-2 py-1.5">
           <LogoMark className="size-9" />
           <span className="text-base font-semibold tracking-tight text-content-inverse">CADC</span>

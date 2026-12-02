@@ -1,5 +1,4 @@
 import logoUrl from "../../assets/cadc-logo.png"
-import iconUrl from "../../assets/cadc-icon.png"
 import { cn } from "./ui/cn"
 
 type LogoProps = {
@@ -9,12 +8,13 @@ type LogoProps = {
 export function LogoMark({ className }: LogoProps) {
     return (
         <img
-            src={iconUrl}
+            src="/favicon.png"
             alt=""
             className={cn("size-10 shrink-0", className)}
         />
     )
 }
+
 
 export function Logo({ className }: LogoProps) {
     return (

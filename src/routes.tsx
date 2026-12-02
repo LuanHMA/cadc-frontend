@@ -29,7 +29,7 @@ export function AppRoutes() {
         }
         errorElement={<Navigate to="/entrar" replace />}
       >
-        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/visao-geral" element={<DashboardPage />} />
         <Route path="/estoque" element={<StockPage />} />
         <Route path="/clientes" element={<CustomersPage />} />
         <Route path="/pedidos/novo" element={<NewOrderPage />} />
@@ -38,7 +38,7 @@ export function AppRoutes() {
       </Route>
       <Route
         path="*"
-        element={<Navigate to="/dashboard" replace />}
+        element={<Navigate to="/visao-geral" replace />}
         errorElement={<Navigate to="/entrar" replace />}
       />
     </Routes>

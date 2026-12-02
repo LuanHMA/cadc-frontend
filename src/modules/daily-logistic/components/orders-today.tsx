@@ -7,9 +7,7 @@ export function OrdersToday() {
     const { activeList, deliveryOrders, pickupOrders, selectList } = useDailyLogistic()
 
     const isDelivery = activeList === "delivery"
-    const { orders, pagination, isLoading, isError } = isDelivery ? deliveryOrders : pickupOrders
-
-    console.log(orders)
+    const { orders, isLoading, isError } = isDelivery ? deliveryOrders : pickupOrders
 
     return (
         <section className="space-y-6">
