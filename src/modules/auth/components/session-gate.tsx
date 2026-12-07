@@ -25,7 +25,6 @@ export function RequireSession({ children }: { children: ReactNode }) {
 export function GuestOnly({ children }: { children: ReactNode }) {
   const { status } = useSession()
 
-  if (status === "loading") return <SessionLoading />
   if (status === "authenticated") return <Navigate to="/" replace />
 
   return children

@@ -133,10 +133,10 @@ apiClient.interceptors.response.use(
       return Promise.reject(error)
     }
 
-    if (!config._retry) {
-      config._retry = true
-      if (await refreshSession()) return apiClient.request(config)
-    }
+    if (config._retry) return Promise.reject(error)
+
+    config._retry = true
+    if (await refreshSession()) return apiClient.request(config)
 
     if (window.location.pathname !== LOGIN_PATH) window.location.href = LOGIN_PATH
     return Promise.reject(error)
